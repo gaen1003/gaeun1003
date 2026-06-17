@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<!-- 여기 수정: 브라우저 탭에 보이는 제목 -->
+<title>진호 셤 기간 화이팅 ❤️</title>
+
+<!-- 프리텐다드 폰트 (CDN, 별도 설치 필요 없음) -->
+<link rel="stylesheet" as="style" crossorigin
+  href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+
+<style>
+  /* ===================== 색상 변수 (여기 수정하면 전체 색감 바뀜) ===================== */
+  :root {
+    --bg-cream: #fff8ef;
+    --bg-yellow: #fff1d6;
+    --bg-pink: #ffe3ea;
+    --card-bg: #fffdf9;
+    --text-main: #5b4636;
+    --text-sub: #8a7468;
+    --accent-pink: #ffb6c1;
+    --accent-yellow: #ffd166;
+    --accent-deep: #ff8fa3;
+    --shadow-color: rgba(255, 150, 170, 0.25);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+  }
+
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont,
+      'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    /* 따뜻한 크림 -> 연노랑 -> 연분홍 그라데이션 배경 */
+    background: linear-gradient(160deg, var(--bg-cream) 0%, var(--bg-yellow) 45%, var(--bg-pink) 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ===================== 배경에 은은하게 떠다니는 하트/별 ===================== */
+  .floating-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .floating-item {
+    position: absolute;
+    bottom: -10%;
+    font-size: 1.4rem;
+    opacity: 0.35;
+    animation-name: floatUp;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) translateX(0) rotate(0deg);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.35;
+    }
+    90% {
+      opacity: 0.25;
+    }
+    100% {
+      transform: translateY(-110vh) translateX(20px) rotate(20deg);
+      opacity: 0;
+    }
+  }
+
+  /* ===================== 전체 레이아웃 ===================== */
+  .container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 18px;
+  }
+
+  /* ===================== 카드 ===================== */
+  .card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--card-bg);
+    border-radius: 28px;
+    box-shadow: 0 18px 40px var(--shadow-color);
+    padding: 38px 26px 32px;
+    text-align: center;
+    position: relative;
+    transition: transform 0.25s ease;
+  }
+
+  /* 버튼 클릭 시 카드가 통통 튀는 애니메이션 */
+  .card.bounce {
+    animation: cardBounce 0.55s ease;
+  }
+
+  @keyframes cardBounce {
+    0%   { transform: scale(1); }
+    30%  { transform: scale(1.04) rotate(-1deg); }
+    55%  { transform: scale(0.98) rotate(1deg); }
+    75%  { transform: scale(1.02); }
+    100% { transform: scale(1); }
+  }
+
+  /* 카드 클릭 시 반짝이는 느낌 (은은한 그림자 펄스) */
+  .card.sparkle::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 28px;
+    box-shadow: 0 0 0 0 rgba(255, 209, 102, 0.6);
+    animation: sparklePulse 0.6s ease-out;
+    pointer-events: none;
+  }
+
+  @keyframes sparklePulse {
+    0%   { box-shadow: 0 0 0 0 rgba(255, 209, 102, 0.55); }
+    100% { box-shadow: 0 0 0 18px rgba(255, 209, 102, 0); }
+  }
+
+  /* 작은 장식 이모지 (제목 위) */
+  .top-deco {
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+    letter-spacing: 6px;
+  }
+
+  /* ===================== 제목 ===================== */
+  .title {
+    /* 여기 수정: 페이지 상단 큰 제목 텍스트 */
+    font-size: clamp(1.5rem, 6vw, 1.9rem);
+    font-weight: 800;
+    line-height: 1.35;
+    margin: 0 0 14px;
+    color: var(--text-main);
+  }
+
+  /* ===================== 기본 응원 문구 ===================== */
+  .subtitle {
+    /* 여기 수정: 제목 아래 기본 응원 문구 */
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: var(--text-sub);
+    line-height: 1.6;
+    margin: 0 0 26px;
+  }
+
+  /* ===================== D-day 영역 (큰 숫자 강조형) ===================== */
+  .dday-box {
+    background: linear-gradient(135deg, #fff3da, #ffe6ea);
+    border-radius: 20px;
+    padding: 20px 14px 22px;
+    margin-bottom: 24px;
+  }
+
+  .dday-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-sub);
+    margin: 0 0 2px;
+  }
+
+  /* 레퍼런스처럼 D-숫자가 크게 보이는 부분 */
+  .dday-big {
+    font-size: clamp(2.6rem, 14vw, 3.4rem);
+    font-weight: 900;
+    color: var(--accent-deep);
+    letter-spacing: -1px;
+    margin: 0 0 6px;
+    line-height: 1.1;
+  }
+
+  .dday-sub {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-sub);
+    margin: 0;
+  }
+
+  /* ===================== 랜덤 메시지 영역 ===================== */
+  .message-box {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--text-main);
+    background: #fff;
+    border: 1.5px dashed var(--accent-pink);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+    transition: opacity 0.25s ease;
+  }
+
+  .message-box.fade {
+    opacity: 0;
+  }
+
+  /* ===================== 버튼 ===================== */
+  .btn {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent-pink), var(--accent-yellow));
+    padding: 14px 28px;
+    border-radius: 999px;
+    box-shadow: 0 10px 22px var(--shadow-color);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 6px 14px var(--shadow-color);
+  }
+
+  .bottom-deco {
+    margin-top: 24px;
+    font-size: 0.8rem;
+    color: var(--text-sub);
+    opacity: 0.8;
+  }
+
+  /* 카드 맨 아래 커플 일러스트 영역 */
+  .couple-illustration {
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .couple-illustration svg {
+    width: 100%;
+    max-width: 230px;
+    height: auto;
+  }
+
+  /* 작은 화면 대응 */
+  @media (max-width: 360px) {
+    .card {
+      padding: 30px 18px 26px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 배경에 떠다니는 하트/별 (JS가 자동으로 채워줌) -->
+  <div class="floating-bg" id="floatingBg"></div>
+
+  <div class="container">
+    <div class="card" id="card">
+
+      <div class="top-deco">🌷 ⭐ 💛</div>
+
+      <!-- 여기 수정: 큰 제목 -->
+      <h1 class="title">진호 셤 기간 화이팅 ❤️</h1>
+
+      <!-- 여기 수정: 기본 응원 문구 -->
+      <p class="subtitle">진호 오늘 하루도 고생이 많아용 ㅎㅎ😻</p>
+
+      <!-- D-day 영역 (숫자가 크게 보이도록 3단 구조) -->
+      <div class="dday-box">
+        <p class="dday-label" id="ddayLabel">진호의 종강까지</p>
+        <p class="dday-big" id="ddayBig">D-0</p>
+        <p class="dday-sub" id="ddaySub">계산 중...</p>
+      </div>
+
+      <!-- 랜덤 메시지가 표시되는 영역 -->
+      <div class="message-box" id="messageBox">
+        오늘도 진호를 응원해요 🍀
+      </div>
+
+      <button class="btn" id="messageBtn">다른 메시지 보기 💌</button>
+
+      <p class="bottom-deco">✨ 끝까지 화이팅! ✨</p>
+
+      <!-- 행복해보이는 커플 일러스트: 토끼 + 고양이가 손으로 하트 만드는 모습 -->
+      <!-- 순수 SVG로 직접 그린 오리지널 일러스트, 외부 이미지 파일 없음 -->
+      <div class="couple-illustration">
+        <svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg">
+          <!-- 바닥 그림자 -->
+          <ellipse cx="160" cy="212" rx="125" ry="9" fill="#ffd9c2" opacity="0.4"/>
+
+          <!-- 떠 있는 작은 하트 -->
+          <text x="48" y="22" font-size="18">💗</text>
+          <text x="252" y="22" font-size="18">💗</text>
+          <text x="150" y="10" font-size="14">✨</text>
+
+          <!-- ===================== 왼쪽: 토끼 ===================== -->
+          <!-- 토끼 귀 (안쪽 분홍색) -->
+          <ellipse cx="76" cy="48" rx="14" ry="42" fill="#fff1d6" stroke="#5b4636" stroke-width="3" transform="rotate(-14 76 48)"/>
+          <ellipse cx="76" cy="50" rx="6.5" ry="28" fill="#ffd3dd" transform="rotate(-14 76 50)"/>
+          <ellipse cx="114" cy="48" rx="14" ry="42" fill="#fff1d6" stroke="#5b4636" stroke-width="3" transform="rotate(14 114 48)"/>
+          <ellipse cx="114" cy="50" rx="6.5" ry="28" fill="#ffd3dd" transform="rotate(14 114 50)"/>
+
+          <!-- 토끼 몸통 (얼굴+몸이 이어진 둥근 형태) -->
+          <path d="M50,100 C50,58 68,42 95,42 C122,42 140,58 140,100 C140,140 124,170 95,170 C66,170 50,140 50,100 Z"
+                fill="#fff1d6" stroke="#5b4636" stroke-width="3"/>
+
+          <!-- 토끼 발 -->
+          <ellipse cx="78" cy="172" rx="13" ry="8" fill="#fff1d6" stroke="#5b4636" stroke-width="3"/>
+          <ellipse cx="110" cy="172" rx="13" ry="8" fill="#fff1d6" stroke="#5b4636" stroke-width="3"/>
+
+          <!-- 토끼 눈 -->
+          <circle cx="80" cy="98" r="8.5" fill="#5b4636"/>
+          <circle cx="83" cy="95" r="2.6" fill="#fff"/>
+          <circle cx="110" cy="98" r="8.5" fill="#5b4636"/>
+          <circle cx="113" cy="95" r="2.6" fill="#fff"/>
+
+          <!-- 토끼 코/입 -->
+          <circle cx="95" cy="110" r="2" fill="#5b4636"/>
+          <path d="M88,114 Q95,120 102,114" stroke="#5b4636" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+
+          <!-- 토끼 볼터치 (사선 줄무늬 스타일) -->
+          <g stroke="#ff9eb0" stroke-width="2.4" stroke-linecap="round" opacity="0.75">
+            <line x1="63" y1="108" x2="70" y2="104"/>
+            <line x1="65" y1="113" x2="72" y2="109"/>
+            <line x1="120" y1="104" x2="127" y2="108"/>
+            <line x1="118" y1="109" x2="125" y2="113"/>
+          </g>
+
+          <!-- 토끼 앞발 (가운데로 뻗음) -->
+          <ellipse cx="148" cy="148" rx="14" ry="11" fill="#fff1d6" stroke="#5b4636" stroke-width="3"/>
+
+          <!-- ===================== 오른쪽: 고양이 ===================== -->
+          <!-- 고양이 귀 -->
+          <path d="M193,58 L203,18 L218,56 Z" fill="#fffdf9" stroke="#5b4636" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M232,56 L247,18 L257,58 Z" fill="#fffdf9" stroke="#5b4636" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M199,52 L204,30 L212,50 Z" fill="#ffd3dd"/>
+          <path d="M238,50 L246,30 L251,52 Z" fill="#ffd3dd"/>
+
+          <!-- 고양이 머리 위 작은 리본 -->
+          <path d="M215,40 L228,33 L228,47 Z" fill="#ff8fa3"/>
+          <path d="M241,40 L228,33 L228,47 Z" fill="#ff8fa3"/>
+          <circle cx="228" cy="40" r="4" fill="#ff6f8d"/>
+
+          <!-- 고양이 몸통 -->
+          <path d="M180,100 C180,58 198,42 225,42 C252,42 270,58 270,100 C270,140 254,170 225,170 C196,170 180,140 180,100 Z"
+                fill="#fffdf9" stroke="#5b4636" stroke-width="3"/>
+
+          <!-- 고양이 꼬리 -->
+          <path d="M270,138 Q294,132 288,108" stroke="#5b4636" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+          <!-- 고양이 발 -->
+          <ellipse cx="208" cy="172" rx="13" ry="8" fill="#fffdf9" stroke="#5b4636" stroke-width="3"/>
+          <ellipse cx="240" cy="172" rx="13" ry="8" fill="#fffdf9" stroke="#5b4636" stroke-width="3"/>
+
+          <!-- 고양이 눈 -->
+          <circle cx="210" cy="98" r="8.5" fill="#5b4636"/>
+          <circle cx="213" cy="95" r="2.6" fill="#fff"/>
+          <circle cx="240" cy="98" r="8.5" fill="#5b4636"/>
+          <circle cx="243" cy="95" r="2.6" fill="#fff"/>
+
+          <!-- 고양이 코/입 -->
+          <circle cx="225" cy="110" r="2" fill="#5b4636"/>
+          <path d="M218,114 Q225,120 232,114" stroke="#5b4636" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+
+          <!-- 고양이 볼터치 -->
+          <g stroke="#ff9eb0" stroke-width="2.4" stroke-linecap="round" opacity="0.75">
+            <line x1="193" y1="108" x2="200" y2="104"/>
+            <line x1="195" y1="113" x2="202" y2="109"/>
+            <line x1="250" y1="104" x2="257" y2="108"/>
+            <line x1="248" y1="109" x2="255" y2="113"/>
+          </g>
+
+          <!-- 고양이 앞발 (가운데로 뻗음) -->
+          <ellipse cx="172" cy="148" rx="14" ry="11" fill="#fffdf9" stroke="#5b4636" stroke-width="3"/>
+
+          <!-- 둘이 함께 만든 하트 -->
+          <path d="M160,156 C148,144 140,134 149,125 C155,119 160,124 160,130 C160,124 165,119 171,125 C180,134 172,144 160,156 Z"
+                fill="#ff8fa3"/>
+        </svg>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+  /* =====================================================
+     1) D-DAY 계산 영역
+     ===================================================== */
+
+  // 여기 수정: 디데이 마감 날짜 (YYYY-MM-DD 형식으로 바꾸면 됨)
+  const targetDateStr = "2026-06-22";
+
+  function calculateDday() {
+    const target = new Date(targetDateStr + "T00:00:00");
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const diffMs = target - today;
+    const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
+
+    const ddayLabel = document.getElementById("ddayLabel");
+    const ddayBig = document.getElementById("ddayBig");
+    const ddaySub = document.getElementById("ddaySub");
+
+    if (diffDays > 0) {
+      // 종강일이 아직 남은 경우 - D-숫자가 크게 표시됨
+      ddayLabel.textContent = "진호의 종강까지";
+      ddayBig.textContent = `D-${diffDays}`;
+      ddaySub.textContent = `종강까지 ${diffDays}일 남았어!`;
+    } else if (diffDays === 0) {
+      // 오늘이 바로 그 날
+      ddayLabel.textContent = "진호의 종강까지";
+      ddayBig.textContent = "D-DAY 🎉";
+      ddaySub.textContent = "오늘까지 진짜 고생했어!";
+    } else {
+      // 날짜가 지난 경우
+      const passedDays = Math.abs(diffDays);
+      ddayLabel.textContent = "진호의 종강까지";
+      ddayBig.textContent = "종강 완료 🎊";
+      ddaySub.textContent = `종강한 지 ${passedDays}일 지났어, 진짜 수고했어!`;
+    }
+  }
+
+  /* =====================================================
+     2) 랜덤 응원 메시지 영역
+     ===================================================== */
+
+  // 여기 수정: 메시지를 자유롭게 추가/삭제/수정 가능 (최소 3개 이상 유지)
+  const messages = [
+    "얼른 종강하고 놀러가쟈🫰🏻😻",
+    "오늘 하루도 공부하느라 수고했오",
+    "진호 사랑행 히히",
+    "밥 잘챙겨머거 !!!!!",
+    "자깅 힘내용 💗"
+  ];
+
+  let lastIndex = -1;
+
+  function showRandomMessage() {
+    let randomIndex;
+    do {
+      randomIndex = Math.floor(Math.random() * messages.length);
+    } while (randomIndex === lastIndex && messages.length > 1);
+
+    lastIndex = randomIndex;
+
+    const messageBox = document.getElementById("messageBox");
+
+    // 살짝 페이드 아웃 후 텍스트 교체 -> 페이드 인
+    messageBox.classList.add("fade");
+    setTimeout(() => {
+      messageBox.textContent = messages[randomIndex];
+      messageBox.classList.remove("fade");
+    }, 180);
+  }
+
+  /* =====================================================
+     3) 버튼 클릭 -> 카드 애니메이션 + 메시지 변경
+     ===================================================== */
+
+  document.getElementById("messageBtn").addEventListener("click", () => {
+    const card = document.getElementById("card");
+
+    // 통통 튀는 + 반짝이는 효과를 위한 클래스 토글
+    card.classList.remove("bounce", "sparkle");
+    // 리플로우를 강제해서 애니메이션이 다시 실행되게 함
+    void card.offsetWidth;
+    card.classList.add("bounce", "sparkle");
+
+    showRandomMessage();
+
+    setTimeout(() => {
+      card.classList.remove("bounce", "sparkle");
+    }, 650);
+  });
+
+  /* =====================================================
+     4) 배경에 은은하게 떠다니는 하트 / 별 생성
+     ===================================================== */
+
+  function createFloatingItems() {
+    const bg = document.getElementById("floatingBg");
+    const emojis = ["💛", "✨", "💗", "⭐", "🌟", "💕"];
+    const itemCount = 14; // 여기 수정: 떠다니는 이모지 개수
+
+    for (let i = 0; i < itemCount; i++) {
+      const item = document.createElement("span");
+      item.className = "floating-item";
+      item.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+      const leftPos = Math.random() * 100; // 가로 위치 (0~100%)
+      const duration = 9 + Math.random() * 10; // 애니메이션 속도 (9~19초)
+      const delay = Math.random() * 12; // 시작 지연
+      const size = 0.9 + Math.random() * 1.0; // 크기 (0.9~1.9rem)
+
+      item.style.left = leftPos + "%";
+      item.style.animationDuration = duration + "s";
+      item.style.animationDelay = delay + "s";
+      item.style.fontSize = size + "rem";
+
+      bg.appendChild(item);
+    }
+  }
+
+  /* =====================================================
+     5) 초기 실행
+     ===================================================== */
+  calculateDday();
+  createFloatingItems();
+</script>
+
+</body>
+</html>
